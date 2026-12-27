@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Nails by Farida</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:radial-gradient(circle at 20% 0,#33121f 0,#10090d 460px) no-repeat,#10090d;color:#fff;padding:14px;max-width:480px;margin:auto;min-height:100vh}
+.box,nav{background:#1b1116;border:1px solid #38232b;border-radius:18px;padding:14px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.badge{font-size:11px;font-weight:700;letter-spacing:1px;color:#efb8b3;background:#3a1f26;border:1px solid #6b3d45;border-radius:99px;padding:5px 10px}
+h1{font-size:26px;margin:10px 0 6px}
+h2{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#e59f99;margin:18px 0 10px}
+.mute,small{color:#b3a0a7;font-size:13px}
+nav{display:flex;gap:6px;padding:6px}
+button{font:inherit;color:inherit;cursor:pointer;transition:transform .15s,background .25s}
+button:active{transform:scale(.95)}
+nav button{flex:1;background:none;border:0;border-radius:12px;padding:11px 4px;color:#b3a0a7;font-weight:600}
+nav button.on,.chip.sel,.main{background:linear-gradient(135deg,#d88a84,#efbcb6);color:#1b0d11;box-shadow:0 6px 18px #d88a8440}
+section{animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.card{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#1b1116;border:1px solid #38232b;border-radius:14px;padding:13px;margin-bottom:8px}
+button.card{width:100%;text-align:left}
+.card.sel{border-color:#efbcb6;background:#271920}
+.card b:last-child{color:#efb8b3;white-space:nowrap}
+.row,.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grid{grid-template-columns:repeat(3,1fr)}
+.chip{background:#1b1116;border:1px solid #38232b;border-radius:12px;padding:10px 4px;font-weight:600}
+.chip small{display:block;color:inherit;font-size:11px;font-weight:400}
+.chip:disabled{opacity:.3;text-decoration:line-through}
+input{width:100%;font:inherit;color:#fff;background:#10090d;border:1px solid #38232b;border-radius:12px;padding:13px;margin:6px 0 12px}
+.main{width:100%;border:0;border-radius:14px;padding:15px;font-weight:700}
+.del{background:#3a1f26;border:0;border-radius:10px;padding:8px 12px}
+.fall{position:fixed;top:-30px;font-size:24px;pointer-events:none;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+[hidden]{display:none!important}
+.price{white-space:nowrap}
+textarea{width:100%;font:inherit;color:#fff;background:#10090d;border:1px solid #38232b;border-radius:12px;padding:12px;margin:6px 0 12px;min-height:90px}
+.main:disabled{opacity:.5}
+.line{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.line input{margin:0;min-width:0}
+.line .price-in{width:110px;flex:none}
+.wait{border-color:#e8b04f}
+.acts{display:flex;flex-direction:column;gap:6px}
+.ok{background:#2f7d4f;border:0;border-radius:10px;padding:8px 12px;font-weight:700}
+</style>
+</head>
+<body>
+<header class="box">
+  <div class="top"><span class="badge">BEAUTY STUDIO</span><small>Nókis qalası</small></div>
+  <h1>Nails by Farida</h1>
+  <p class="mute">Qolaylı kún menen waqıttı tańlap, bron qılıń.</p>
+</header>
+<nav>
+  <button class="on" data-tab="book">Bron</button>
+  <button data-tab="place">Mánzil</button>
+  <button data-tab="admin" id="adminTab" hidden>Admin</button>
+</nav>
+<p class="box" id="status">Júklenip atır...</p>
+<main id="main" hidden>
+<section id="book">
+  <h2>1. Xızmet túrin tańlań</h2><div id="services"></div>
+  <h2>2. Sáneni tańlań</h2><div class="row" id="days"></div>
+  <h2>3. Waqıttı tańlań</h2><div class="grid" id="times"></div>
+  <h2>4. Maǵlıwmatlarıńız</h2>
+  <div class="box">
+    <small>Atıńız</small><input id="name" maxlength="40">
+    <small>Telefon nomerińiz</small><input id="phone" placeholder="+998 90 000 00 00" type="tel" maxlength="20">
+    <button class="main" id="send">Bron qılıwdı tastıyıqlaw</button>
+  </div>
+</section>
+<section id="place" hidden>
+  <h2>Mánzil hám baylanıs</h2>
+  <div class="card"><span class="mute">Mánzil</span><b style="white-space:normal;text-align:right">Ray salonı, Xorezm stoyankası, bazar tunneli</b></div>
+  <div class="card"><span class="mute">Telefon</span><b>+998 97 355 21 15</b></div>
+</section>
+<section id="admin" hidden>
+  <h2>Bronlar</h2><div id="list"></div>
+  <p class="mute">Waqıttı jabıw yaki klientti qolda jazıw: «Bron» bóliminde kún hám waqıttı tańlap, túymeni basıń.</p>
+  <h2>Xızmet hám bahalar (swm)</h2>
+  <div class="box">
+    <div id="editServices"></div>
+    <button class="del" id="addService">＋ Xızmet qosıw</button>
+  </div>
+  <h2>Jumıs waqıtları</h2>
+  <div class="box">
+    <p class="mute" style="margin-bottom:10px">Isleytuǵın saatlardı basıp belgileń.</p>
+    <div class="row" id="editTimes"></div>
+    <div class="line" style="margin-top:12px"><input type="time" id="newTime"><button class="del" id="addTime">＋ Qosıw</button></div>
+  </div>
+  <button class="main" id="save">Saqlaw</button>
+</section>
+</main>
+<script>
+// Apps Script "Web app" havolasini shu yerga qo'ying
+const API = "https://script.google.com/macros/s/AKfycbw7pjG5Q4iKWAgPswUK_KV3e8op2HTYpXVQcYjBVGQQ65uAvrDbo-4k89PU7aobj74s0Q/exec";
+
+const tg = window.Telegram?.WebApp;
+tg?.ready(); tg?.expand();
+const $ = id => document.getElementById(id);
+const say = m => tg?.isVersionAtLeast?.("6.2") ? tg.showAlert(m) : alert(m);
+const pick = {service:null, day:null, time:null};
+let data, busy = false;
+
+function el(tag, cls, text){ const e=document.createElement(tag); e.className=cls; if(text) e.textContent=text; return e }
+const nice = d => d.split("-").reverse().slice(0,2).join(".");
+const money = n => n.toLocaleString("ru-RU")+" swm";
+
+async function api(body){
+  if(busy) return false;
+  busy = true; $("send").disabled = $("save").disabled = true;
+  try{
+    // Content-Type qo'yilmaydi: Apps Script CORS uchun oddiy so'rov kerak
+    const r = await (await fetch(API, {method:"POST", body:JSON.stringify({...body, initData:tg?.initData||""})})).json();
+    if(r.error){ say(r.error); if(!data) $("status").textContent=r.error; return false }
+    data = r; if(r.notice) say(r.notice); $("status").hidden = true; $("main").hidden = false; render(); return true;
+  }catch(e){ say("Internet penen baylanıs joq. Qayta urınıp kóriń."); return false }
+  finally{ busy = false; $("send").disabled = $("save").disabled = false }
+}
+
+function render(){
+  $("adminTab").hidden = !data.admin;
+  $("send").textContent = data.admin ? "Waqıttı bánt qılıw" : "Bron qılıwdı tastıyıqlaw";
+  $("services").replaceChildren(...data.services.map((s,i)=>{
+    const b=el("button","card"+(pick.service===i?" sel":""));
+    b.append(el("span","",s.name), el("b","price",money(s.price)));
+    b.onclick=()=>{pick.service=i;render()}; return b }));
+  $("days").replaceChildren(...data.days.map(d=>{
+    const b=el("button","chip"+(pick.day===d?" sel":""));
+    b.append(el("small","",["Ekshembi","Dúyshembi","Siyshembi","Sárshembi","Piyshembi","Juma","Shembi"][new Date(d+"T12:00").getDay()]), nice(d));
+    b.onclick=()=>{pick.day=d;pick.time=null;render()}; return b }));
+  $("times").replaceChildren(...data.times.map(t=>{
+    const b=el("button","chip"+(pick.time===t?" sel":""),t);
+    b.disabled = !!pick.day && (data.busy.includes(pick.day+" "+t) || pick.day+" "+t <= data.now);
+    b.onclick=()=>{pick.time=t;render()}; return b }));
+  if(!data.admin) return;
+  const items = data.bookings.map(x=>{
+    const wait = x.status==="wait";
+    const c=el("div","card"+(wait?" wait":"")), info=el("div",""), acts=el("div","acts");
+    info.append(el("b","",`${nice(x.day)} · ${x.time}`), el("div","",x.service), el("div","mute",`${x.name} ${x.phone}`), el("div","mute",wait?"⏳ Juwap kútip tur":"✅ Qabıl etilgen"));
+    if(wait){ const y=el("button","ok","Qabıl etiw"); y.onclick=()=>api({action:"accept",day:x.day,time:x.time}); acts.append(y) }
+    const n=el("button","del","Biykarlaw");
+    n.onclick=()=>{ if(confirm("Biykarlaysız ba?")) api({action:"cancel",day:x.day,time:x.time}) };
+    acts.append(n); c.append(info,acts); return c });
+  $("list").replaceChildren(...(items.length?items:[el("p","mute","Házirshe bronlar joq.")]));
+}
+
+// Saqlanǵansha ózgerisler usı jerde turadı
+let draft;
+function fillSettings(){
+  draft = {services:data.services.map(s=>({...s})), times:[...data.times]};
+  drawServices(); drawTimes();
+}
+function drawServices(){
+  $("editServices").replaceChildren(...draft.services.map((s,i)=>{
+    const line=el("div","line"), name=el("input",""), price=el("input","price-in"), del=el("button","del","✕");
+    name.value=s.name; name.placeholder="Xızmet atı"; name.maxLength=40; name.oninput=()=>s.name=name.value;
+    price.value=s.price||""; price.placeholder="Bahası"; price.inputMode="numeric";
+    price.oninput=()=>s.price=Number(price.value.replace(/\D/g,""));
+    del.setAttribute("aria-label","Óshiriw");
+    del.onclick=()=>{draft.services.splice(i,1);drawServices()};
+    line.append(name,price,del); return line }));
+}
+function drawTimes(){
+  const usual=[...Array(14)].map((_,i)=>String(i+8).padStart(2,"0")+":00");
+  $("editTimes").replaceChildren(...[...new Set([...usual,...draft.times])].sort().map(t=>{
+    const on=draft.times.includes(t), b=el("button","chip"+(on?" sel":""),t);
+    b.onclick=()=>{draft.times = on?draft.times.filter(x=>x!==t):[...draft.times,t]; drawTimes()};
+    return b }));
+}
+$("addService").onclick=()=>{draft.services.push({name:"",price:0});drawServices()};
+$("addTime").onclick=()=>{const t=$("newTime").value; if(t&&!draft.times.includes(t)){draft.times.push(t);drawTimes()} $("newTime").value=""};
+
+$("send").onclick=async()=>{
+  const name=$("name").value.trim(), phone=$("phone").value.trim();
+  const missing = !pick.day || !pick.time || (!data.admin && (pick.service===null || !name || phone.replace(/\D/g,"").length<9));
+  if(missing) return say("Xızmet, sáne, waqıt, at hám telefondı tolıq kiritiń.");
+  if(!data.admin && tg?.isVersionAtLeast?.("6.9")) await new Promise(done=>tg.requestWriteAccess(done));
+  if(await api({action:"book", ...pick, name, phone})){
+    pick.time=null; render();
+    if(data.admin){ $("name").value=$("phone").value="" }
+    say(data.admin ? "Waqıt bánt qılındı." : "Sorawıńız jiberildi. Usta qabıl etkende Telegramnan xabar keledi.");
+  } else api({action:"state"});
+};
+$("save").onclick=async()=>{
+  if(draft.services.some(x=>!x.name.trim()||!x.price)) return say("Hár xızmettiń atı hám bahasın jazıń.");
+  if(await api({action:"settings",...draft})){ pick.service=null; render(); fillSettings(); say("Saqlandı.") }
+};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+  ["book","place","admin"].forEach(id=>$(id).hidden=id!==b.dataset.tab);
+  if(data && b.dataset.tab==="admin"){ fillSettings(); api({action:"state"}) }
+});
+$("name").value = tg?.initDataUnsafe?.user?.first_name || "";
+api({action:"state"});
+</script>
+</body>
+</html>
